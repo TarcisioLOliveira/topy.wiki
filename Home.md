@@ -1,3 +1,4 @@
+![ToPy Logo](https://github.com/williamhunter/topy/blob/master/images/topy_logo3d.png =300x)
 # Introduction
 
 What is ToPy? Topology optimisation (or optimization, if you prefer) using Python.
