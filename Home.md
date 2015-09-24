@@ -1,5 +1,3 @@
-# Welcome to the ToPy wiki
-
 # Introduction
 
 What is ToPy? Topology optimisation (or optimization, if you prefer) using Python.
@@ -16,9 +14,9 @@ ToPy solves the problem to obtain a 2D (or 3D, depending on the input file) chec
 
 The 2D results are PNG files and the 3D results are VTK files.
 
-Some examples are shown here: [ToPy Examples](https://github.com/williamhunter/ToPy/edit/wiki/ToPyExamples.md)
+Some examples of results are shown here: [ToPy Examples](https://github.com/williamhunter/ToPy/edit/wiki/ToPyExamples.md)
 
-There is a tutorial to solve a 2D compliance problem here [ToPy 2D Tutorial](https://github.com/williamhunter/ToPy/edit/wiki/ToPy2DTutorial.md).
+There is (_going to be_) a tutorial to solve a 2D compliance problem here [ToPy 2D Tutorial](https://github.com/williamhunter/ToPy/edit/wiki/Tutorials.md).
 
 ## Limitations
   * ToPy only works with regular square (for 2D)  and cubic (for 3D) meshes
@@ -26,8 +24,8 @@ There is a tutorial to solve a 2D compliance problem here [ToPy 2D Tutorial](htt
   * No CAD interface (although you can save the 3D files as STL files via Paraview)
   * ...
 
-## Background #
-The development was originally done on Linux (32-bit), but ToPy works on Windows (32 and 64-bit¹) and OS X (Lion 10.7.4 64-bit)¹ too.
+## Background
+The development was originally done on Linux (32-bit), but ToPy works on Windows (32 and 64-bit¹) and OS X¹ too.
 
 ToPy was part of my Master's thesis at the University of Stellenbosch, South Africa.
 
