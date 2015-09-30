@@ -18,7 +18,7 @@ The 2D results are PNG files and the 3D results are VTK files.
 
 Some examples of results are shown here: [Examples](https://github.com/williamhunter/ToPy/wiki/Examples)
 
-There is (_going to be_) a tutorial to solve a 2D compliance problem here: [Tutorials](https://github.com/williamhunter/ToPy/edit/wiki/Tutorials).
+There is (_going to be_) a tutorial to solve a 2D compliance problem here: [Tutorials](https://github.com/williamhunter/ToPy/wiki/Tutorials).
 
 ## Limitations
   * ToPy only works with regular square (for 2D)  and cubic (for 3D) meshes
