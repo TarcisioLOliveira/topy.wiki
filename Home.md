@@ -16,8 +16,6 @@ ToPy solves the problem to obtain a 2D (or 3D, depending on the input file) chec
 
 The 2D results are PNG files and the 3D results are VTK files.
 
-Some examples of results are shown here: [Examples](https://github.com/williamhunter/ToPy/wiki/Examples)
-
 There is (_going to be_) a tutorial to solve a 2D compliance problem here: [Tutorials](https://github.com/williamhunter/ToPy/wiki/Tutorials).
 
 ## Limitations
