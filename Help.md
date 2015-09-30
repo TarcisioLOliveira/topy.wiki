@@ -38,8 +38,9 @@ This page explains what each ToPy keyword stands for as used in a TDP (ToPy Prob
 | ACTV\_ELEM  | Element number(s) at which you require active (solid) elements |
 
 ### Mechanism synthesis
+| **KEYWORD** | **Description** |
+|:------------|:----------------|
 | LOAD\_NODE\_X\_OUT | Node number(s) at which you require the output in the X direction |
-|:-------------------|:------------------------------------------------------------------|
 | LOAD\_VALU\_X\_OUT | Value of output at specified OUT node in X direction              |
 | LOAD\_NODE\_Y\_OUT | Node number(s) at which you require the output in the Y direction |
 | LOAD\_VALU\_Y\_OUT | Value of output at specified OUT node in Y direction              |
