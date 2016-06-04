@@ -1,30 +1,31 @@
 # Examples of ToPy results
 
 ## 'Standard' 2D MBB beam
+The MBB beam is really just a horizontal simply supported beam with a point load in the middle, exactly between the two supports, acting in the vertical direction. Because the constraints, geometry (region) and loading is symmetric, this problem is often solved by only analysing half the the structure, by 'cutting' it vertically at the point load. As far as I can figure out, the layout of material in a region that results in this geometry was originally proposed by Messerschmitt-Bolkow-Blohm (see for example [Free Patents Online](http://www.freepatentsonline.com/4774117.html))
 
 ### TPD file contents
 ```
 [ToPy Problem Definition File v2007]
 
 # Author: William Hunter
-# The 'classic' 60x20 2d mbb beam, as per Ole Sigmund's 99 line code.
+# The 'classic' 60x20 2d MBB beam, as per Ole Sigmund's 99 line code.
 
-PROB_TYPE  : comp
-PROB_NAME  : beam_2d_reci
-ETA        : 0.5  # reciprocal approx.
-DOF_PN     : 2
-VOL_FRAC   : 0.5
-FILT_RAD   : 1.5
-ELEM_K     : Q4
-NUM_ELEM_X : 60
-NUM_ELEM_Y : 20
-NUM_ELEM_Z : 0
-FXTR_NODE_X: 1|21
-FXTR_NODE_Y: 1281
-LOAD_NODE_Y: 1
-LOAD_VALU_Y: -1
+PROB_TYPE  : comp # compliance (stiffness) problem
+PROB_NAME  : beam_2d_reci # output files will have this name
+ETA        : 0.5  # reciprocal approximation
+DOF_PN     : 2 # degrees of freedom per node
+VOL_FRAC   : 0.5 # volume fraction, so we want only 50% of the area to be used for structure
+FILT_RAD   : 1.5 # how 'thick' we want regions
+ELEM_K     : Q4 # element type, for 2d almost always a linear 4 node element
+NUM_ELEM_X : 60 # number of elements in the x direction, which is equal to your dimension in x
+NUM_ELEM_Y : 20 # number of elements in the y direction, which is equal to your dimension in y
+NUM_ELEM_Z : 0 # because it's a 2d problem
+FXTR_NODE_X: 1|21 # fix these node numbers in x direction
+FXTR_NODE_Y: 1281 # fix this node numbers in y direction
+LOAD_NODE_Y: 1 # load this node number in y direction
+LOAD_VALU_Y: -1 # the sign and size of the load in the y direction, for this problem it won't make a difference
 
-NUM_ITER   : 10
+NUM_ITER   : 10 # number of iterations to run, generally around 50 is enough, but it depends, of course
 
-P_FAC      : 3
+P_FAC      : 3 # penalty factor, sort of how aggressive to get rid of superfluous elements
 ```
