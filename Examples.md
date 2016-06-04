@@ -38,3 +38,4 @@ After 94 iterations, you should end up with a file named _beam_2d_reci_094.tpd_,
 If the image is mirrored, and placed next to itself, you end up with the result below, which is the full MBB beam. I did the below in an image manipulation program, so not perfect, but you get the idea.
 
 
+![MBB beam](https://cloud.githubusercontent.com/assets/14232913/15798959/a2670736-2a4c-11e6-9e6c-e74f771c1e6d.png)
