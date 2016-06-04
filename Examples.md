@@ -10,7 +10,7 @@ The MBB beam is really just a horizontal simply supported beam with a point load
 # Author: William Hunter
 # The 'classic' 60x20 2d MBB beam, as per Ole Sigmund's 99 line code.
 
-PROB_TYPE  : comp # compliance (stiffness) problem
+PROB_TYPE  : comp         # compliance (stiffness) problem
 PROB_NAME  : beam_2d_reci # output files will have this name
 ETA        : 0.5          # reciprocal approximation
 DOF_PN     : 2            # degrees of freedom per node
@@ -27,5 +27,5 @@ LOAD_VALU_Y: -1           # the sign and size of the load in the y direction, fo
 
 NUM_ITER   : 10           # number of iterations to run, generally around 50 is enough, but it depends, of course
 
-P_FAC      : 3 # penalty factor, sort of how aggressive to get rid of superfluous elements
+P_FAC      : 3            # penalty factor, sort of how aggressive to get rid of superfluous elements
 ```
