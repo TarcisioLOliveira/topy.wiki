@@ -25,7 +25,11 @@ FXTR_NODE_Y: 1281         # fix translation of this node number in y direction
 LOAD_NODE_Y: 1            # load this node number in y direction
 LOAD_VALU_Y: -1           # the sign and size of the load in the y direction, for this problem it won't make a difference
 
-NUM_ITER   : 10           # number of iterations to run, generally around 50 is enough, depending on the problem
+NUM_ITER   : 94           # number of iterations to run, generally around 50 is enough, depending on the problem
 
 P_FAC      : 3            # penalty factor; sort of how aggressive to get rid of elements (material)
 ```
+
+### Result (solution)
+After 94 iterations, you should end up with a file named _beam_2d_reci_094.tpd_, that looks like this:
+![beam_2d_reci_094.tpd](URL)
