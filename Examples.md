@@ -32,4 +32,4 @@ P_FAC      : 3            # penalty factor; sort of how aggressive to get rid of
 
 ### Result (solution)
 After 94 iterations, you should end up with a file named _beam_2d_reci_094.tpd_, that looks like this:
-![beam_2d_reci_094.tpd](URL)
+![beam_2d_reci_094.tpd](https://cloud.githubusercontent.com/assets/14232913/15798914/b514dcfc-2a4a-11e6-99ff-81de39a1232e.png)
