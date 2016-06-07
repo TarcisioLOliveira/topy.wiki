@@ -33,7 +33,7 @@ P_FAC      : 3            # penalty factor; sort of how aggressive to get rid of
 ```
 
 ### Result (solution)
-After 94 iterations, you should end up with a file named _beam_2d_reci_094.tpd_, that looks like this:
+After 94 iterations, you should end up with a file named _mbb_beam_2d_reci_094.tpd_, that looks like this:
 
 ![beam_2d_reci_094.tpd](https://cloud.githubusercontent.com/assets/14232913/15798914/b514dcfc-2a4a-11e6-99ff-81de39a1232e.png)
 
@@ -41,6 +41,11 @@ If the image is mirrored, and placed next to itself, you end up with the result 
 
 ![MBB beam](https://cloud.githubusercontent.com/assets/14232913/15798959/a2670736-2a4c-11e6-9e6c-e74f771c1e6d.png)
 
+#### GSF (grey-scale filtering)
 Notice that there's a significant amount of grey material, which is undesirable -- we want 'pure' black-white solutions. To get that, we can make use of GSF (grey-scale filtering), the TPD file now looks like this:
 
+## 'Standard' 2D MBB beam with GSF
+### TPD file contents
 ...
+### Result (solution)
+After 94 iterations, you should end up with a file named _mbb_beam_2d_reci_gsf_094.tpd_, that looks like this:
