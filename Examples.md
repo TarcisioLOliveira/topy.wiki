@@ -41,12 +41,16 @@ If the image is mirrored, and placed next to itself, you end up with the result 
 
 ![MBB beam](https://cloud.githubusercontent.com/assets/14232913/15798959/a2670736-2a4c-11e6-9e6c-e74f771c1e6d.png)
 
-#### GSF (grey-scale filtering)
-Notice that there's a significant amount of grey material, which is undesirable -- we want 'pure' black-white solutions. To get that, we can make use of GSF (grey-scale filtering), the TPD file now looks like this:
+
 
 ## 'Standard' 2D MBB beam with GSF
+
+### GSF (grey-scale filtering)
+Notice that there's a significant amount of grey material for the above solution, which is undesirable -- we want 'pure' black-white solutions. To get that, we can make use of GSF (grey-scale filtering).
+
 ### TPD file contents
 ...
+
 ### Result (solution)
 After 94 iterations, you should end up with a file named _mbb_beam_2d_reci_gsf_094.tpd_, that looks like this:
 ![MBB Beam solution with GSF](https://cloud.githubusercontent.com/assets/14232913/15866675/f1b5e452-2cdf-11e6-9609-c556a22aa6c7.png)
