@@ -7,7 +7,8 @@ _NOTE:- This is a work in progress, check back again soon, I should have it fini
 
 ### Problem
 Two loads acting on a 30x30 square area, supported at two locations at the bottom. What is the stiffest structure I can place inside the area to resist the two loads?
-![](https://cloud.githubusercontent.com/assets/14232913/15807979/7215aafe-2b6b-11e6-9865-af3ac37aa0ca.png)
+https://cloud.githubusercontent.com/assets/14232913/16013985/b32be4ca-318f-11e6-9b68-f684d7371a00.png
+Note that the bottom left constraint can 'slide' in the horizontal direction (along the X-axis).
 
 ### Approach
 We start with a 30x30 grid, with loading (forces at nodes) and constraints (fixtures at nodes) as shown in the figure above (the magenta arrows are the loads). Note that the node numbering is from top left corner downwards - ALL 2d ToPy problems must follow this numbering scheme. (The mesh was created using proprietary FEA software, just to aid in visibility, doing the same on graphing paper is possible, but not as easy. I explain a little bit further down how you can use spreadsheet software to accomplish the same, with a bit more effort.)
