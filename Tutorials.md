@@ -37,7 +37,7 @@ The first line of a TPD file **must** be
  
     [ToPy Problem Definition File v2007]
 
-else ToPy will complain and not run. The rest of the keywords can have any order. Next, we give the problem a name:
+else ToPy will complain and not run. Save the file as _tut1_2d.tpd_ (it can be any name, but avoid spaces in the name). The rest of the keywords can have any order, whitespace has no affect. Next, we give the problem a name, it doesn't have to be the same as the file name (but again, no spaces, use an underscore if you have to):
 
     PROB_NAME: tut1_2d
 
