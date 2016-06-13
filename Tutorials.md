@@ -47,8 +47,13 @@ and we say what type of problem it is. In this case, it is a minimum **comp**lia
 
 You need to say how many elements you have in the X and Y direction:
 
-    NUM_ELEM_X : 30
-    NUM_ELEM_Y : 30
-    NUM_ELEM_Z : 0 # you need to specify that there are zero elements in the Z-direction for 2d problems
+    NUM_ELEM_X: 30
+    NUM_ELEM_Y: 30
+    NUM_ELEM_Z: 0 # you need to specify that there are zero elements in the Z-direction for 2d problems
 
+Specify which nodes are loaded, and their magnitudes and directions. Normally you'd normalise the loads.
 
+    LOAD_NODE_X: 1 # load node number 1 in the positive x-direction
+    LOAD_NODE_Y: 951 # load node number 951 in the negative y-direction
+
+**TO BE CONTINUED...**
