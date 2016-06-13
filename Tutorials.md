@@ -7,14 +7,18 @@ _NOTE:- This is a work in progress, check back again soon, I should have it fini
 
 ### Problem
 Two loads acting on a 30x30 square area, supported at two locations at the bottom. What is the stiffest structure I can place inside the area to resist the two loads?
-https://cloud.githubusercontent.com/assets/14232913/16013985/b32be4ca-318f-11e6-9b68-f684d7371a00.png
+
+![2d problem def](https://cloud.githubusercontent.com/assets/14232913/16013985/b32be4ca-318f-11e6-9b68-f684d7371a00.png)
+
 Note that the bottom left constraint can 'slide' in the horizontal direction (along the X-axis).
 
-### Approach
-We start with a 30x30 grid, with loading (forces at nodes) and constraints (fixtures at nodes) as shown in the figure above (the magenta arrows are the loads). Note that the node numbering is from top left corner downwards - ALL 2d ToPy problems must follow this numbering scheme. (The mesh was created using proprietary FEA software, just to aid in visibility, doing the same on graphing paper is possible, but not as easy. I explain a little bit further down how you can use spreadsheet software to accomplish the same, with a bit more effort.)
-
-### Trivial solution
+#### Trivial solution
 The stiffest possible structure we can place in our 30x30 domain (region/area) is simply to put material everywhere in the domain, but that's **exactly what we don't want to do**.
+
+### Approach
+We start with a 30x30 grid, with loading (forces at nodes) and constraints (fixtures at nodes) as shown in the figure above (the red arrows are the loads). Note that the node numbering is from top left corner downwards - ALL 2d ToPy problems must follow this numbering scheme. The mesh was created using ToPy's create_2d_msh function, the mesh is viewed in Gmsh.
+
+![2d Gmsh msh](URL)
 
 ### Solution for limited material usage
 Assume we don't have material to fill the 30x30 area, let's say we only have 20x20 (400) elements that we need to place in the 900 possible locations in our grid, but where to place them to obtain an optimally stiff structure? The solution to this problem is topology optimisation.
