@@ -15,12 +15,14 @@ Note that the bottom left constraint can 'slide' in the horizontal direction (al
 #### Trivial solution
 The stiffest possible structure we can place in our 30x30 domain (region/area) is simply to put material everywhere in the domain, but that's **exactly what we don't want to do**.
 
+### ToPy solution (non-trivial)
+### Solution for limited material usage
+Assume we don't have material to fill the 30x30 area, let's say we only have 20x20 (400) elements that we need to place in the 900 possible locations in our grid, but where to place them to obtain an optimally stiff structure? The solution to this problem is topology optimisation.
+
 ### Approach
 We start with a 30x30 grid, with loading (forces at nodes) and constraints (fixtures at nodes) as shown in the figure above (the red arrows are the loads). Note that the node numbering is from top left corner downwards - ALL 2d ToPy problems must follow this numbering scheme. The mesh was created using ToPy's create_2d_msh function, the mesh is viewed in Gmsh.
 
 ![2d Gmsh msh](URL)
 
-### Solution for limited material usage
-Assume we don't have material to fill the 30x30 area, let's say we only have 20x20 (400) elements that we need to place in the 900 possible locations in our grid, but where to place them to obtain an optimally stiff structure? The solution to this problem is topology optimisation.
 
 To be continued...
