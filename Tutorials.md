@@ -28,10 +28,10 @@ Create the `msh' file by entering the following in a Python or IPython console:
 
     >> create_2d_msh(30, 30, 'tut1')
 
-This will create a file named 'tut1.msh' that can be opened and viewed with Gmsh.
+This will create a file named 'tut1.msh' that can be opened and viewed with Gmsh. Looking at the mesh, we can see that the loads are applied at node numbers 1 and 951.
 
 #### Define the TPD file
-Open a text editor, for example Notepad on Windows, and enter the following lines of text.
+Open a text editor, for example Notepad on Windows, and enter the following lines of text (shown in blocks below).
 
 The first line of a TPD file **must** be
  
