@@ -20,9 +20,15 @@ The stiffest possible structure we can place in our 30x30 domain (region/area) i
 Assume we don't have material to fill the 30x30 area, let's say we only have 20x20 (400) elements that we need to place in the 900 possible locations in our grid, but where to place them to obtain an optimally stiff structure? The solution to this problem is topology optimisation.
 
 ### Approach
-We start with a 30x30 grid, with loading (forces at nodes) and constraints (fixtures at nodes) as shown in the figure above (the red arrows are the loads). Note that the node numbering is from top left corner downwards - ALL 2d ToPy problems must follow this numbering scheme. The mesh was created using ToPy's create_2d_msh function, the mesh is viewed in Gmsh.
+We start with a 30x30 grid, with loading (forces at nodes) and constraints (fixtures at nodes) as shown in the figure above (the red arrows are the loads) applied at the relevant node numbers. Note that the node numbering is from top left corner downwards -- **all** 2d ToPy problems must follow this numbering scheme. The mesh was created using ToPy's create_2d_msh function, the mesh is viewed in [Gmsh](www.gmsh.info).
 
 ![2d Gmsh msh](https://cloud.githubusercontent.com/assets/14232913/16014614/3f11c84a-3192-11e6-9fd8-c9e1553923d0.png)
 
+The mesh was created by using ToPy's `create_2d_msh` function that is defined in the `visualisation` module:
+    >> create_2d_msh(30, 30, 'tut1')
 
-To be continued...
+This will create a file named 'tut1.msh' that can be opened and viewed with Gmsh.
+
+#### Define the TPD file
+Open a text editor, for example Notepad on Windows. The first line of a TPD file 
+    [ToPy Problem Definition File v2007]
