@@ -20,15 +20,35 @@ The stiffest possible structure we can place in our 30x30 domain (region/area) i
 Assume we don't have material to fill the 30x30 area, let's say we only have 20x20 (400) elements that we need to place in the 900 possible locations in our grid, but where to place them to obtain an optimally stiff structure? The solution to this problem is topology optimisation.
 
 ### Approach
-We start with a 30x30 grid, with loading (forces at nodes) and constraints (fixtures at nodes) as shown in the figure above (the red arrows are the loads) applied at the relevant node numbers. Note that the node numbering is from top left corner downwards -- **all** 2d ToPy problems must follow this numbering scheme. The mesh was created using ToPy's create_2d_msh function, the mesh is viewed in [Gmsh](www.gmsh.info).
+We start with a 30x30 grid, with loading (forces at nodes) and constraints (fixtures at nodes) as shown in the figure above (the red arrows are the loads) applied at the relevant node numbers. Note that the node numbering is from top left corner downwards -- **all** 2d ToPy problems must follow this numbering scheme. The mesh was created using ToPy's `create_2d_msh` function, the mesh is viewed in [Gmsh](www.gmsh.info).
 
 ![2d Gmsh msh](https://cloud.githubusercontent.com/assets/14232913/16014614/3f11c84a-3192-11e6-9fd8-c9e1553923d0.png)
 
-The mesh was created by using ToPy's `create_2d_msh` function that is defined in the `visualisation` module:
+Create the `msh' file by entering the following in a Python or IPython console:
+
     >> create_2d_msh(30, 30, 'tut1')
 
 This will create a file named 'tut1.msh' that can be opened and viewed with Gmsh.
 
 #### Define the TPD file
-Open a text editor, for example Notepad on Windows. The first line of a TPD file 
+Open a text editor, for example Notepad on Windows, and enter the following lines of text.
+
+The first line of a TPD file **must** be
+ 
     [ToPy Problem Definition File v2007]
+
+else ToPy will complain and not run. The rest of the keywords can have any order. Next, we give the problem a name:
+
+    PROB_NAME: tut1_2d
+
+and we say what type of problem it is. In this case, it is a minimum **comp**liance problem:
+
+    PROB_TYPE: comp # you can add comments after a hash
+
+You need to say how many elements you have in the X and Y direction:
+
+    NUM_ELEM_X : 30
+    NUM_ELEM_Y : 30
+    NUM_ELEM_Z : 0 # you need to specify that there are zero elements in the Z-direction for 2d problems
+
+
