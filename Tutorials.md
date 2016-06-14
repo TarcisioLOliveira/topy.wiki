@@ -75,7 +75,6 @@ Specify the finite element type to be used, as well as the number of degrees of 
 #### Terminal output
 You should see the following:
 
-    William@ZBook15 MINGW64 ~/Programming/topy/tutorial (master)
     $ python optimise.py tut1_2d.tpd
 
     ===============================================================================
@@ -134,3 +133,4 @@ You should see the following:
 ### Result
 You should end up with this:
 
+![tut1_2d_030.png](https://cloud.githubusercontent.com/assets/14232913/16058150/4bfd3ada-327d-11e6-94cc-62a2fae03acb.png)
