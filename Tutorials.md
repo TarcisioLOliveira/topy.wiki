@@ -57,8 +57,10 @@ Set the fraction of the area you want to use:
 
 Specify which nodes are loaded, and their magnitudes and directions. Normally you'd normalise the loads.
 
-    LOAD_NODE_X: 1 # load node number 1 in the positive x-direction
-    LOAD_NODE_Y: 951 # load node number 951 in the negative y-direction
+    LOAD_NODE_X: 1 # load node number 1 ... 
+    LOAD_VALU_X: 1 # in the positive X-direction
+    LOAD_NODE_Y: 951 # load node number 951... 
+    LOAD_VALU_Y: -1 # in the negative Y-direction
 
 Specify which nodes are fixed, and the translation direction(s) in which they're constrained.
 
@@ -70,7 +72,15 @@ Specify the finite element type to be used, as well as the number of degrees of 
     ELEM_K: Q4 # element type (stiffness matrix) for 2d compliance problems
     DOF_PN: 2 # degrees of freedom per node, 2 for 2d compliance problems
 
-**TPD FILE PART ABOVE TO BE CONTINUED...**
+Finally, the optimisation parameters:
+
+    # Optimisation parameters:
+    # If you just want a quick answer, use the below values
+    ETA: 0.5 # 0.4 for 3d
+    FILT_RAD: 1.5 # 1.8 for 3d
+    P_FAC: 3 # up to 3.5
+    Q_FAC: 2.5 # extra penalty factor (grey-scale filter)
+    NUM_ITER: 30 # stop after 30 iterations
 
 #### Terminal output
 You should see the following:
