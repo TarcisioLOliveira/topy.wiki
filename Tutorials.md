@@ -69,3 +69,5 @@ Specify the finite element type to be used, as well as the number of degrees of 
 
     ELEM_K: Q4 # element type (stiffness matrix) for 2d compliance problems
     DOF_PN: 2 # degrees of freedom per node, 2 for 2d compliance problems
+
+TO BE CONTINUED...
