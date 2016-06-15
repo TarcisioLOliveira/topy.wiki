@@ -190,6 +190,8 @@ Solve the same problem as above, but change the following 2 lines (parameters):
     PROB_NAME: tut2_2d
     FXTR_NODE_X: 31; 651 # these nodes are fixed in the X-direction
 
+Both constraints at the bottom are now fixed in the X-direction, so we expect the bottom horizontal brace to disappear...
+
 Delete
 
     NUM_ITER: 30 # stop after 30 iterations
