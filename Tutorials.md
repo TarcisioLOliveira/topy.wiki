@@ -3,7 +3,6 @@ Before you do anything else, please just read through the list of ToPy Keywords 
 
 # 2D problems
 ## Tutorial 1
-_NOTE:- This is a work in progress, check back again soon, I should have it finished in the next two weeks or so._
 
 ### Problem
 Two loads acting on a 30x30 square area, supported at two locations at the bottom. What is the stiffest structure I can place inside the area to resist the two loads?
@@ -15,8 +14,7 @@ Note that the bottom left constraint can 'slide' in the horizontal direction (al
 #### Trivial solution
 The stiffest possible structure we can place in our 30x30 domain (region/area) is simply to put material everywhere in the domain, but that's **exactly what we don't want to do**.
 
-### ToPy solution (non-trivial)
-### Solution for limited material usage
+### ToPy solution (limited material usage)
 Assume we don't have material to fill the 30x30 area, let's say we only have 20x20 (400) elements that we need to place in the 900 possible locations in our grid, but where to place them to obtain an optimally stiff structure? A brute force approach is to check each possible **valid** (forming realistic load paths) layout for the domain until the stiffest structure is found, which works out to roughly 0.5(900!/(900-400)!) permutations (I think, but you can probably see that it's going to be a big number). The alternative is to make use of topology optimisation.
 
 ### Approach
