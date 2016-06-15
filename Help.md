@@ -48,30 +48,28 @@ This page explains what each ToPy keyword stands for as used in a TDP (ToPy Prob
 | LOAD\_VALU\_Z\_OUT | Value of output at specified OUT node in Z direction              |
 
 
-# TPD file format
+# TPD file format (Wiki entry to be completed)
 
 The file *must* start with the identifier `[ToPy Input File v2007]` and then
  a blank line.
 
-Comments may be placed after the the hash () character like these lines and
-in-line comments are also supported.
+Comments may be placed after the the hash \# character, in-line comments are also supported.
 
- Order of keywords (parameters) may be random, but keywords need to be first
+Order of keywords (parameters) may be random, but keywords need to be first
  in sequence, e.g:
- KEYWORD1: some value
- KEYWORD2: another value
- KEYWORD3: yet another value
- KEYWORD4: etc.
+    KEYWORD1: some value
+    KEYWORD2: another value
+    KEYWORD3: yet another value
+    KEYWORD4: etc.
 
 There is no restriction on the use of whites pace, but TABs will create problems, thus, make sure your editor replaces TABs with SPACEs (the ToPy parser will warn you if it finds TABs anyway).
 
 
-## Problem type
-
-Is one of
+## Problem types
+  Can be one of the following
 * 'comp' = minimum compliance problem,
-*           'heat' = heat conduction problem or
-*           'mech' = mechanism design (syntehesis) problem.
+* 'heat' = heat conduction problem or
+* 'mech' = mechanism design (syntehesis) problem.
 
 The keyword-value case doesn't matter, i.e., comp = CoMp = COMP.
     PROB_TYPE: comp # Solve a minimum compliance problem.
@@ -81,7 +79,6 @@ Problem name:
 
 
 ## Problem parameters (keywords)
-
     VOL_FRAC: 0.5 # The volume fraction to be used.
     FILT_RAD: 1.5 # Filter radius.
 
@@ -135,27 +132,28 @@ ELEM_K: Q4   Other 2D: Q5B, Q4a5B, Q4T.   3D: H8, H18B, H8T.
  4---8---12
 ```
 
- Numbering of nodes and elements is from top to bottom, column-wise, starting
+Numbering of nodes and elements is from top to bottom, column-wise, starting
  at one (1).
  For 3D, the X-Y plane is numbered first, then in the Z-direction.
-NUM_ELEM_X: 60   Number (quantity) of elements in the X-direction.
-NUM_ELEM_Y: 20   Number of elements in the (negative) Y-direction.
- Set the following keyword to 0 if not necessary for your problem, i.e., 2D:
-NUM_ELEM_Z: 10
 
- =================================
- === Translational constraints ===
- =================================
- Node number(s) and/or 'start|stop|step' notation may be used for multiple
- nodes, ";" may be used to separate ranges. NOTE: Do not end a line with a ";"
- FXTR_NODE_X = FiX TRanslation of NODE in the X direction
-FXTR_NODE_X: 1|21                 Node 1 to 21, step size 1 is implied.
-FXTR_NODE_Y: 1281                 Lower right corner for 60x20 problem
-FXTR_NODE_Z: 1; 4|13|3; 18|22|2   Nodes 1, 4, 7, 10, 13, 18, 20, 22.
+    NUM_ELEM_X: 60   Number (quantity) of elements in the X-direction.
+    NUM_ELEM_Y: 20   Number of elements in the (negative) Y-direction.
 
- =============
- === Loads ===
- =============
+Set the following keyword to 0 if not necessary for your problem, i.e., 2D:
+    NUM_ELEM_Z: 10
+
+## Translational constraints
+Node number(s) and/or 'start|stop|step' notation may be used for multiple
+ nodes, ";" (semi-colon) may be used to separate ranges.
+NOTE: Do not end a line with a semi-colon nor use commas anywhere.
+
+FXTR_NODE_X = FiX TRanslation of NODE in the X direction
+
+    FXTR_NODE_X: 1|21                 Node 1 to 21, step size 1 is implied.
+    FXTR_NODE_Y: 1281                 Lower right corner for 60x20 problem
+    FXTR_NODE_Z: 1; 4|13|3; 18|22|2   Nodes 1, 4, 7, 10, 13, 18, 20, 22.
+
+## Loads
  Node number(s) and/or 'start|stop|step' notation may be used for multiple
  nodes, ";" may be used to separate ranges. NOTE: Do not end a line with a ";"
  A load value (VALU) *must* be specified for the nodes you choose. Use + or -
@@ -163,40 +161,35 @@ FXTR_NODE_Z: 1; 4|13|3; 18|22|2   Nodes 1, 4, 7, 10, 13, 18, 20, 22.
  Set the *node number(s)* that's loaded, *not* the degrees of freedom, that's
  taken care of by ToPy. Assign values for the corresponding load size(s).
  Also note the use of the "@" below, which is rather convenient for the user.
-LOAD_NODE_X: 1; 4; 9   Load nodes 1, 4 and 9 in X direction.
-LOAD_NODE_Y: 1         Upper left corner -- node number = 1 (always), Y direction.
-LOAD_NODE_Z: 20|32|3   Load node 20 to 32 in steps of 3, in Z direction.
-LOAD_VALU_X: 0.75      Simply omit a line if not necessary for your problem.
-LOAD_VALU_Y: -1        Value of the load = 1, direction negative Y.
-LOAD_VALU_Z: 1@10      Value of the load = 1 at 10 nodes in Z direction.
+    
+    LOAD_NODE_X: 1; 4; 9 #  Load nodes 1, 4 and 9 in X direction.
+    LOAD_NODE_Y: 1         Upper left corner -- node number = 1 (always), Y direction.
+    LOAD_NODE_Z: 20|32|3   Load node 20 to 32 in steps of 3, in Z direction.
+    LOAD_VALU_X: 0.75      Simply omit a line if not necessary for your problem.
+    LOAD_VALU_Y: -1        Value of the load = 1, direction negative Y.
+    LOAD_VALU_Z: 1@10      Value of the load = 1 at 10 nodes in Z direction.
 
 
- ==================================================
- === Passive (void) and active (solid) elements ===
- ==================================================
- List the *element* numbers you want to affect.
-PASV_ELEM: 10|19; 30|39; 50|59; 70|79; 90|99  No elements will appear here.
-ACTV_ELEM: 1|1181|20; 1181|1200	              These elements won't be 'deleted'.
+## Passive (void) and active (solid) elements
+List the *element* numbers you want to affect.
+    PASV_ELEM: 10|19; 30|39; 50|59; 70|79; 90|99 # No elements will appear at these locations
+    ACTV_ELEM: 1|1181|20; 1181|1200 # These elements won't be 'deleted'.
 
 
- =============================================
- === Mechanism design (synthesis) specific ===
- =============================================
-LOAD_NODE_X_OUT: 841   Node number(s) at which you require the output
-LOAD_VALU_X_OUT: -1    Value of output at specified OUT node.
+## Mechanism design (synthesis) specific
+    LOAD_NODE_X_OUT: 841   Node number(s) at which you require the output
+    LOAD_VALU_X_OUT: -1    Value of output at specified OUT node.
 
 
- ================================
- === Heat conduction specific ===
- ================================
- NOTE: For heat conduction problems, only use *_X keywords, i.e., no Y or Z
+## Heat conduction specific
+NOTE: For heat conduction problems, only use *_X keywords, i.e., no Y or Z
  dimensions, since heat problems are one-dimensional i.t.o. degrees of freedom
  (temperature is a scalar value).
- However, you still have to specify the following for 2D problems:
-NUM_ELEM_Z : 0
- And don't forget this, for example:
-DOF_PN     : 1
-ELEM_K     : Q4T
+However, you still have to specify the following for 2D problems:
+    NUM_ELEM_Z : 0
+
+And don't forget this, for example:
+    DOF_PN     : 1
+    ELEM_K     : Q4T
 
 That's it, easy peasy :-)
-
