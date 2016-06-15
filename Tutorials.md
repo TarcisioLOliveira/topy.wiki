@@ -182,4 +182,4 @@ You should end up with this:
 
 How the domain changes:
 
-![tut1_2d.gif](URL)
+![tut1_2d.gif](https://cloud.githubusercontent.com/assets/14232913/16086787/05a16328-3321-11e6-8b62-f2a62e81ee76.gif)
