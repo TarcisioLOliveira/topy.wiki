@@ -185,3 +185,19 @@ How the domain changes (GIF animation created with ImageMagick: `convert -delay 
 ![tut1_2d.gif](https://cloud.githubusercontent.com/assets/14232913/16086787/05a16328-3321-11e6-8b62-f2a62e81ee76.gif)
 
 ## Tutorial 2
+Solve the same problem as above, but change the following 2 lines (parameters):
+
+    PROB_NAME: tut2_2d
+    FXTR_NODE_X: 31; 651 # these nodes are fixed in the X-direction
+
+Delete
+
+    NUM_ITER: 30 # stop after 30 iterations
+
+and replace with
+
+    CHG_STOP: 0.001 # stop when objective function changes less than this
+
+### Result
+
+    CHG_STOP: 0.001 # stop when objective function changes less than this
