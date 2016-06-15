@@ -202,4 +202,4 @@ and replace with
 
 ### Result
 
-    CHG_STOP: 0.001 # stop when objective function changes less than this
+![2d_tut2.gif](https://cloud.githubusercontent.com/assets/14232913/16087662/10d36356-3324-11e6-99ba-d800d54b8e01.gif)
