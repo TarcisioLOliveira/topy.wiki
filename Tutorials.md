@@ -180,6 +180,8 @@ You should end up with this:
 
 ![tut1_2d_030.png](https://cloud.githubusercontent.com/assets/14232913/16058150/4bfd3ada-327d-11e6-94cc-62a2fae03acb.png)
 
-How the domain changes:
+How the domain changes (GIF animation created with ImageMagick: `convert -delay 30 *.png tut1_2d.gif`):
 
 ![tut1_2d.gif](https://cloud.githubusercontent.com/assets/14232913/16086787/05a16328-3321-11e6-8b62-f2a62e81ee76.gif)
+
+## Tutorial 2
