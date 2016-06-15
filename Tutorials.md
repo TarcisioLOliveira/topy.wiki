@@ -82,10 +82,47 @@ Finally, the optimisation parameters:
     Q_FAC: 2.5 # extra penalty factor (grey-scale filter)
     NUM_ITER: 30 # stop after 30 iterations
 
-#### Terminal output
-You should see the following:
+Here's the complete TPD file (you can copy-and-paste into an empty text file):
+
+	[ToPy Problem Definition File v2007]
+
+	PROB_NAME: tut1_2d
+
+	PROB_TYPE: comp # you can add comments after a hash
+
+	NUM_ELEM_X: 30
+	NUM_ELEM_Y: 30
+	NUM_ELEM_Z: 0 # set to zero for 2d problems
+
+	VOL_FRAC: 0.444 # 20*20/30*30
+
+	LOAD_NODE_X: 1 # load node number 1 ... 
+	LOAD_VALU_X: 1 # in the positive X-direction
+	LOAD_NODE_Y: 951 # load node number 951... 
+	LOAD_VALU_Y: -1 # in the negative Y-direction
+
+	FXTR_NODE_X: 651 # this is the only node that is fixed in the X-direction
+	FXTR_NODE_Y: 31; 651 # these nodes are fixed in the Y-direction
+
+	ELEM_K: Q4 # element type (stiffness matrix) for 2d compliance problems
+	DOF_PN: 2 # degrees of freedom per node, 2 for 2d compliance problems
+
+	# Optimisation parameters:
+	# If you just want a quick answer, use the below values
+	ETA: 0.5 # 0.4 for 3d
+	FILT_RAD: 1.5 # 1.8 for 3d
+	P_FAC: 3 # up to 3.5
+	Q_FAC: 2.5 # extra penalty factor (grey-scale filter)
+	NUM_ITER: 30 # stop after 30 iterations
+
+### Solving
+Once you have the TPD file, copy `optimise.py` (from the ToPy scripts directory) to the same location as the TPD file, and then type the following in a terminal (make sure you're in the correct directory in your terminal).
 
     $ python optimise.py tut1_2d.tpd
+
+#### Terminal output
+You should see the following output in your terminal, and a bunch (30 to be exact) of PNGs in the same directory. Notice how the objective function (the thing that you're optimising for) becomes smaller, until about 29 iterations when it doesn't change much any more (CHANGE value is 1.6454e-09 at 29 iterations). At this point you can probably stop, you'll also see that the solid-void fraction (S-V frac.) is almost 1 (0.999). That's why we only specified
+30 iterations (this can be automated, see Tutorial 2 below).
 
     ===============================================================================
     ToPy problem definition (TPD) file successfully parsed.
@@ -144,3 +181,7 @@ You should see the following:
 You should end up with this:
 
 ![tut1_2d_030.png](https://cloud.githubusercontent.com/assets/14232913/16058150/4bfd3ada-327d-11e6-94cc-62a2fae03acb.png)
+
+How the domain changes:
+
+![tut1_2d.gif](URL)
