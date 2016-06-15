@@ -1,6 +1,6 @@
 # ToPy Problem Definition keywords
 
-This page explains what each ToPy keyword stands for as used in a TDP (ToPy Problem Definition) file. You should also look at the `template.tpd` file (in the source), which gives more information.
+This page explains what each ToPy keyword stands for as used in a TDP (ToPy Problem Definition) file. You should also look at the `template.tpd` file (in the source), which gives more information (also below).
 
 ## General keywords
 | **KEYWORD** | **Description** |
@@ -74,43 +74,37 @@ Is one of
 *           'mech' = mechanism design (syntehesis) problem.
 
 The keyword-value case doesn't matter, i.e., comp = CoMp = COMP.
-
-PROB_TYPE: comp   Solve a minimum compliance problem.
+    PROB_TYPE: comp # Solve a minimum compliance problem.
 
 Problem name:
-
-PROB_NAME: really_cool_problem
-
-Output files will have this name.
+    PROB_NAME: really_cool_problem # Output files will have this name.
 
 
 ## Problem parameters (keywords)
 
-VOL_FRAC: 0.5    The volume fraction to be used.
-FILT_RAD: 1.5    Filter radius.
+    VOL_FRAC: 0.5 # The volume fraction to be used.
+    FILT_RAD: 1.5 # Filter radius.
 
 Use one of the following:
-NUM_ITER: 100    Number of iterations to run.
-CHG_STOP: 0.01   Change stop value, checks the change in obj. function value.
+    NUM_ITER: 100 # Number of iterations to run.
+    CHG_STOP: 0.01 # Change stop value, checks the change in obj. function value.
 
-P_FAC : 3      Start value of penalty factor (p).
-P_MAX : 3.5    Max value of P_FAC.
-P_INCR: 0.02   Increment value of P_FAC.
-P_CON : 25     Number of iterations to keep P_FAC constant after increment.
-Q_FAC : 1      Start value of extra penalty factor (q) for GSF.
-Q_MAX : 5      Analoguous to P_MAX.
-Q_INCR: 0.08   Analoguous to P_INCR.
-Q_CON : 20     Analoguous to P_CON.
+    P_FAC : 3      Start value of penalty factor (p).
+    P_MAX : 3.5    Max value of P_FAC.
+    P_INCR: 0.02   Increment value of P_FAC.
+    P_CON : 25     Number of iterations to keep P_FAC constant after increment.
+    Q_FAC : 1      Start value of extra penalty factor (q) for GSF.
+    Q_MAX : 5      Analoguous to P_MAX.
+    Q_INCR: 0.08   Analoguous to P_INCR.
+    Q_CON : 20     Analoguous to P_CON.
 
-ETA   : 0.5     0.001, use 0.5 for reciprocal approximation.
-ETA   : exp     Use exponential approximation, eta is 'auto-tuned'
-APPROX: dquad   Use diagonal quadratic approximation, ETA must be specified.
+    ETA   : 0.5     0.001, use 0.5 for reciprocal approximation.
+    ETA   : exp     Use exponential approximation, eta is 'auto-tuned'
+    APPROX: dquad   Use diagonal quadratic approximation, ETA must be specified.
 
- ============================
- === Finite Element Types ===
- ============================
- Nodes are numbered as follows, although this is not important to the user.
-
+## Finite Element Types
+Nodes are numbered as follows, although this is not important to the user.
+```
  2D: Y             3D: Y
      |                 |
    4-|-3             4-|-3
@@ -123,10 +117,9 @@ APPROX: dquad   Use diagonal quadratic approximation, ETA must be specified.
                  Z
 
 ELEM_K: Q4   Other 2D: Q5B, Q4a5B, Q4T.   3D: H8, H18B, H8T.
-
- ===========================================
- === Discretisation of the design domain ===
- ===========================================
+```
+## Discretisation of the design domain
+```
  2D: Y             3D: Y
      |                 |
      +---X             +---X
@@ -140,6 +133,7 @@ ELEM_K: Q4   Other 2D: Q5B, Q4a5B, Q4T.   3D: H8, H18B, H8T.
  3---7---11
  | 3 | 7 |
  4---8---12
+```
 
  Numbering of nodes and elements is from top to bottom, column-wise, starting
  at one (1).
