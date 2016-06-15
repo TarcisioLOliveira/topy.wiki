@@ -172,13 +172,15 @@ FXTR_NODE_X = FiX TRanslation of NODE in the X direction
 
 ## Passive (void) and active (solid) elements
 List the *element* numbers you want to affect.
+    
     PASV_ELEM: 10|19; 30|39; 50|59; 70|79; 90|99 # No elements will appear at these locations
     ACTV_ELEM: 1|1181|20; 1181|1200 # These elements won't be 'deleted'.
 
 
 ## Mechanism design (synthesis) specific
-    LOAD_NODE_X_OUT: 841   Node number(s) at which you require the output
-    LOAD_VALU_X_OUT: -1    Value of output at specified OUT node.
+
+    LOAD_NODE_X_OUT: 841 # Node number(s) at which you require the output
+    LOAD_VALU_X_OUT: -1 # Value of output at specified OUT node.
 
 
 ## Heat conduction specific
@@ -186,9 +188,11 @@ NOTE: For heat conduction problems, only use *_X keywords, i.e., no Y or Z
  dimensions, since heat problems are one-dimensional i.t.o. degrees of freedom
  (temperature is a scalar value).
 However, you still have to specify the following for 2D problems:
+
     NUM_ELEM_Z : 0
 
 And don't forget this, for example:
+
     DOF_PN     : 1
     ELEM_K     : Q4T
 
