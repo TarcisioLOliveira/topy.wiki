@@ -72,32 +72,36 @@ There is no restriction on the use of whites pace, but TABs will create problems
 * 'mech' = mechanism design (syntehesis) problem.
 
 The keyword-value case doesn't matter, i.e., comp = CoMp = COMP.
+    
     PROB_TYPE: comp # Solve a minimum compliance problem.
 
 Problem name:
+
     PROB_NAME: really_cool_problem # Output files will have this name.
 
 
 ## Problem parameters (keywords)
+
     VOL_FRAC: 0.5 # The volume fraction to be used.
     FILT_RAD: 1.5 # Filter radius.
 
 Use one of the following:
+
     NUM_ITER: 100 # Number of iterations to run.
     CHG_STOP: 0.01 # Change stop value, checks the change in obj. function value.
 
-    P_FAC : 3      Start value of penalty factor (p).
-    P_MAX : 3.5    Max value of P_FAC.
-    P_INCR: 0.02   Increment value of P_FAC.
-    P_CON : 25     Number of iterations to keep P_FAC constant after increment.
-    Q_FAC : 1      Start value of extra penalty factor (q) for GSF.
-    Q_MAX : 5      Analoguous to P_MAX.
-    Q_INCR: 0.08   Analoguous to P_INCR.
-    Q_CON : 20     Analoguous to P_CON.
+    P_FAC : 3      # Start value of penalty factor (p).
+    P_MAX : 3.5    # Max value of P_FAC.
+    P_INCR: 0.02   # Increment value of P_FAC.
+    P_CON : 25     # Number of iterations to keep P_FAC constant after increment.
+    Q_FAC : 1      # Start value of extra penalty factor (q) for GSF.
+    Q_MAX : 5      # Analoguous to P_MAX.
+    Q_INCR: 0.08   # Analoguous to P_INCR.
+    Q_CON : 20     # Analoguous to P_CON.
 
-    ETA   : 0.5     0.001, use 0.5 for reciprocal approximation.
-    ETA   : exp     Use exponential approximation, eta is 'auto-tuned'
-    APPROX: dquad   Use diagonal quadratic approximation, ETA must be specified.
+    ETA   : 0.5     # 0.001, use 0.5 for reciprocal approximation.
+    ETA   : exp     # Use exponential approximation, eta is 'auto-tuned'
+    APPROX: dquad   # Use diagonal quadratic approximation, ETA must be specified.
 
 ## Finite Element Types
 Nodes are numbered as follows, although this is not important to the user.
@@ -113,8 +117,9 @@ Nodes are numbered as follows, although this is not important to the user.
                   /
                  Z
 
-ELEM_K: Q4   Other 2D: Q5B, Q4a5B, Q4T.   3D: H8, H18B, H8T.
+ELEM_K: Q4 # Other 2D: Q5B, Q4a5B, Q4T.   3D: H8, H18B, H8T.
 ```
+
 ## Discretisation of the design domain
 ```
  2D: Y             3D: Y
@@ -133,11 +138,10 @@ ELEM_K: Q4   Other 2D: Q5B, Q4a5B, Q4T.   3D: H8, H18B, H8T.
 ```
 
 Numbering of nodes and elements is from top to bottom, column-wise, starting
- at one (1).
- For 3D, the X-Y plane is numbered first, then in the Z-direction.
+ at one (1). For 3D, the X-Y plane is numbered first, then in the Z-direction.
 
-    NUM_ELEM_X: 60   Number (quantity) of elements in the X-direction.
-    NUM_ELEM_Y: 20   Number of elements in the (negative) Y-direction.
+    NUM_ELEM_X: 60 # Number (quantity) of elements in the X-direction.
+    NUM_ELEM_Y: 20 # Number of elements in the (negative) Y-direction.
 
 Set the following keyword to 0 if not necessary for your problem, i.e., 2D:
     NUM_ELEM_Z: 10
@@ -149,9 +153,9 @@ NOTE: Do not end a line with a semi-colon nor use commas anywhere.
 
 FXTR_NODE_X = FiX TRanslation of NODE in the X direction
 
-    FXTR_NODE_X: 1|21                 Node 1 to 21, step size 1 is implied.
-    FXTR_NODE_Y: 1281                 Lower right corner for 60x20 problem
-    FXTR_NODE_Z: 1; 4|13|3; 18|22|2   Nodes 1, 4, 7, 10, 13, 18, 20, 22.
+    FXTR_NODE_X: 1|21               # Node 1 to 21, step size 1 is implied.
+    FXTR_NODE_Y: 1281               # Lower right corner for 60x20 problem
+    FXTR_NODE_Z: 1; 4|13|3; 18|22|2 # Nodes 1, 4, 7, 10, 13, 18, 20, 22.
 
 ## Loads
  Node number(s) and/or 'start|stop|step' notation may be used for multiple
@@ -162,19 +166,19 @@ FXTR_NODE_X = FiX TRanslation of NODE in the X direction
  taken care of by ToPy. Assign values for the corresponding load size(s).
  Also note the use of the "@" below, which is rather convenient for the user.
     
-    LOAD_NODE_X: 1; 4; 9 #  Load nodes 1, 4 and 9 in X direction.
-    LOAD_NODE_Y: 1         Upper left corner -- node number = 1 (always), Y direction.
-    LOAD_NODE_Z: 20|32|3   Load node 20 to 32 in steps of 3, in Z direction.
-    LOAD_VALU_X: 0.75      Simply omit a line if not necessary for your problem.
-    LOAD_VALU_Y: -1        Value of the load = 1, direction negative Y.
-    LOAD_VALU_Z: 1@10      Value of the load = 1 at 10 nodes in Z direction.
+    LOAD_NODE_X: 1; 4; 9 # Load nodes 1, 4 and 9 in X direction.
+    LOAD_NODE_Y: 1       # Upper left corner -- node number = 1 (always), Y direction.
+    LOAD_NODE_Z: 20|32|3 # Load node 20 to 32 in steps of 3, in Z direction.
+    LOAD_VALU_X: 0.75    # Simply omit a line if not necessary for your problem.
+    LOAD_VALU_Y: -1      # Value of the load = 1, direction negative Y.
+    LOAD_VALU_Z: 1@10    # Value of the load = 1 at 10 nodes in Z direction.
 
 
 ## Passive (void) and active (solid) elements
 List the *element* numbers you want to affect.
     
-    PASV_ELEM: 10|19; 30|39; 50|59; 70|79; 90|99 # No elements will appear at these locations
-    ACTV_ELEM: 1|1181|20; 1181|1200 # These elements won't be 'deleted'.
+    PASV_ELEM: 10|19; 30|39; 50|59; 70|79; 90|99 # No elements will appear at these locations (void)
+    ACTV_ELEM: 1|1181|20; 1181|1200 # These elements will remain (solid)
 
 
 ## Mechanism design (synthesis) specific
@@ -193,7 +197,7 @@ However, you still have to specify the following for 2D problems:
 
 And don't forget this, for example:
 
-    DOF_PN     : 1
-    ELEM_K     : Q4T
+    DOF_PN  : 1
+    ELEM_K  : Q4T
 
 That's it, easy peasy :-)
