@@ -34,9 +34,6 @@ ToPy was part of my master's thesis in mechanical engineering at the University 
 
 ¹<sub>Thanks to Nikos Kaminakis for letting me know.</sub>
 
-# Status
-All the code has been uploaded here, so just clone and follow the instructions in the install file. ToPy has been downloaded more than a 1000 times (when it was still hosted by Google Code) and numerous users have used it with success. If you follow the installation instructions, ToPy will work.
-
 # Examples
 See [Examples](https://github.com/williamhunter/ToPy/wiki/Examples) for some examples of the input (problem definition) files and their output after it was solved with ToPy.
 
