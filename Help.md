@@ -47,8 +47,10 @@ This page explains what each ToPy keyword stands for as used in a TDP (ToPy Prob
 | LOAD\_NODE\_Z\_OUT | Node number(s) at which you require the output in the Z direction |
 | LOAD\_VALU\_Z\_OUT | Value of output at specified OUT node in Z direction              |
 
+***
 
-# TPD file format (Wiki entry to be completed)
+
+# TPD file format
 
 The file *must* start with the identifier `[ToPy Input File v2007]` and then
  a blank line.
@@ -57,10 +59,10 @@ Comments may be placed after the the hash \# character, in-line comments are als
 
 Order of keywords (parameters) may be random, but keywords need to be first
  in sequence, e.g:
-    KEYWORD1: some value
-    KEYWORD2: another value
-    KEYWORD3: yet another value
-    KEYWORD4: etc.
+* KEYWORD1: some value
+* KEYWORD2: another value
+* KEYWORD3: yet another value
+* KEYWORD4: etc.
 
 There is no restriction on the use of whites pace, but TABs will create problems, thus, make sure your editor replaces TABs with SPACEs (the ToPy parser will warn you if it finds TABs anyway).
 
