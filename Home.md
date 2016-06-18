@@ -1,4 +1,4 @@
-![ToPy Logo](https://github.com/williamhunter/topy/blob/master/images/topy_logo3d.png)
+![ToPy Logo](https://cloud.githubusercontent.com/assets/14232913/16171741/64c6665c-3577-11e6-868c-c86f3520c594.png)
 ---
 # Introduction
 
@@ -18,9 +18,9 @@ ToPy solves the problem to obtain a 2D (or 3D, depending on the input file) chec
   1. an optimal distribution of two materials for heat conduction problems and
   1. an optimal distribution of material for efficient mobility.
 
-The 2D results are PNG files and the 3D results are VTK files.
+The 2D results are PNG (or any format that Matplotlib can save) files and the 3D results are legacy VTK files.
 
-There is (_going to be_) a tutorial to solve a 2D compliance problem here: [Tutorials](https://github.com/williamhunter/ToPy/wiki/Tutorials).
+There is a tutorial to solve a 2D compliance problem here: [Tutorials](https://github.com/williamhunter/ToPy/wiki/Tutorials).
 
 ## Limitations
   * ToPy only works with regular square (for 2D)  and cubic (for 3D) meshes. Your mesh will therefore consist of perfectly square (for 2D) or perfectly cubic (for 3D) elements.
@@ -32,15 +32,18 @@ The development was originally done on Linux (32-bit), but ToPy works on Windows
 
 ToPy was part of my master's thesis in mechanical engineering at the University of Stellenbosch, South Africa.
 
-¹ <sub>Thanks to Nikos Kaminakis for letting me know.</sub>
+¹<sub>Thanks to Nikos Kaminakis for letting me know.</sub>
 
 # Status
-All the code has been uploaded here, so just clone and follow the instructions in the install file. ToPy has been downloaded more than a 1000 times (when it was still hosted by Google Code) and numerous users have used it with success. If you follow the installation instructions, ToPy should (will) work.
+All the code has been uploaded here, so just clone and follow the instructions in the install file. ToPy has been downloaded more than a 1000 times (when it was still hosted by Google Code) and numerous users have used it with success. If you follow the installation instructions, ToPy will work.
 
 # Examples
 See [Examples](https://github.com/williamhunter/ToPy/wiki/Examples) for some examples of the input (problem definition) files and their output after it was solved with ToPy.
 
-# Disclaimer (sort of)
-I'm not a programmer by profession or training/education, so don't expect to see a coding masterpiece. The code is however well documented, it follows the prescribed Python syntax rules, and probably most relevant: it works.
+# Downloads
+One of two places, you can either clone, or download via the releases page. Official stable releases might lag the Master branch somewhat.
+
+### Disclaimer (sort of)
+I'm not a programmer by profession or training/education, so don't expect to see a coding masterpiece. The code is however well documented, it follows the prescribed Python syntax rules as far as possible, and probably most relevant: it works.
 
 
