@@ -41,7 +41,7 @@ All the code has been uploaded here, so just clone and follow the instructions i
 See [Examples](https://github.com/williamhunter/ToPy/wiki/Examples) for some examples of the input (problem definition) files and their output after it was solved with ToPy.
 
 # Downloads
-One of two places, you can either clone, or download via the releases page. Official stable releases might lag the Master branch somewhat.
+One of two places, you can either clone, or download via the [releases](https://github.com/williamhunter/topy/releases) page. Official stable releases might lag the Master branch somewhat.
 
 ### Disclaimer (sort of)
 I'm not a programmer by profession or training/education, so don't expect to see a coding masterpiece. The code is however well documented, it follows the prescribed Python syntax rules as far as possible, and probably most relevant: it works.
