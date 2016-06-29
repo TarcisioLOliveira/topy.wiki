@@ -212,7 +212,7 @@ Solve the same problem as for Tutorial 2 above, but use a finer mesh and a more 
 
 This will create a msh file that you can view with Gmsh, which is handy for finding element numbers and node numbers. To view the element and node numbers, use the following Gmsh settings:
 
-![Gmsh_mesh_options]()
+![Gmsh_mesh_options](https://cloud.githubusercontent.com/assets/14232913/16459119/ff78144a-3e21-11e6-91b5-27ce9f73e8c3.png)
     
 
 Finally, create the below TPD file and solve:
@@ -262,5 +262,5 @@ Q_MAX      : 5  # max value of 'Q_CON'
 ```
 
 ### Result
-
+![tut3_2d_038.png](https://cloud.githubusercontent.com/assets/14232913/16459119/ff78144a-3e21-11e6-91b5-27ce9f73e8c3.png)
 ![tut3_2d.gif](https://cloud.githubusercontent.com/assets/14232913/16458688/4459632c-3e20-11e6-873c-89886d1aae0a.gif)
