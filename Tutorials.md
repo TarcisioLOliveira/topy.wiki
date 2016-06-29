@@ -1,4 +1,4 @@
-Before you do anything else, please just read through the list of ToPy Keywords on the
+Before you do anything else, please read through the list of ToPy Keywords on the
 [Help](https://github.com/williamhunter/topy/wiki/Help) page, or else the below is going to make very little sense.
 
 # 2D problems
@@ -203,3 +203,64 @@ and replace with
 ### Result
 
 ![2d_tut2.gif](https://cloud.githubusercontent.com/assets/14232913/16087662/10d36356-3324-11e6-99ba-d800d54b8e01.gif)
+
+## Tutorial 3
+Solve the same problem as for Tutorial 2 above, but use a finer mesh and a more complicated grey-sclae filter (GSF). Create a 120x120 mesh (4 times finer), create a Gmsh file by issueing the following commands in Python (or IPython):
+
+    import topy
+    topy.create_2d_msh(120, 120, 'tut3_2d')
+
+This will create a msh file that you can view with Gmsh, which is handy for finding element numbers and node numbers. To view the element and node numbers, use the following Gmsh settings:
+
+![Gmsh_mesh_options](URL)
+    
+
+Finally, create the below TPD file and solve:
+
+```
+[ToPy Problem Definition File v2007]
+
+PROB_NAME: tut3_2d
+
+PROB_TYPE: comp # you can add comments after a hash
+
+NUM_ELEM_X: 120
+NUM_ELEM_Y: 120
+NUM_ELEM_Z: 0 # set to zero for 2d problems
+
+VOL_FRAC: 0.444 # 4/9
+
+LOAD_NODE_X: 1 # load node number 1 ...
+LOAD_VALU_X: 1 # in the positive X-direction
+LOAD_NODE_Y: 14601 # load node number 14601...
+LOAD_VALU_Y: -1 # in the negative Y-direction
+
+FXTR_NODE_X: 121; 9801 # these nodes are fixed in the X-direction
+FXTR_NODE_Y: 121; 9801 # these nodes are fixed in the Y-direction
+
+ELEM_K: Q4 # element type (stiffness matrix) for 2d compliance problems
+DOF_PN: 2 # degrees of freedom per node, 2 for 2d compliance problems
+
+# Optimisation parameters:
+# If you just want a quick answer, use the below values
+ETA: 0.5 # 0.4 for 3d
+FILT_RAD: 6 # 1.8 for 3d
+CHG_STOP: 0.001 # stop when objective function changes less than this
+
+# Grey-scale filter (GSF)
+P_FAC      : 1
+P_HOLD     : 5  # num of iters to hold p constant from start
+P_INCR     : 0.25  # increment by this amount
+P_CON      : 1  # increment every 'P_CON' iters
+P_MAX      : 3  # max value of 'P_CON'
+
+Q_FAC      : 1
+Q_HOLD     : 10  # num of iters to hold q constant from start
+Q_INCR     : 0.5  # increment by this amount
+Q_CON      : 5  # increment every 'Q_CON' iters
+Q_MAX      : 5  # max value of 'Q_CON'
+```
+
+### Result
+
+![tut3_2d.gif](URL)
