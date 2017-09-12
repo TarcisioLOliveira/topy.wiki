@@ -1,6 +1,9 @@
 Before you do anything else, please read through the list of ToPy Keywords on the
 [Help](https://github.com/williamhunter/topy/wiki/Help) page, or else the below is going to make very little sense.
 
+# Typical workflow
+To be completed...
+
 # 2D problems
 ## Tutorial 1
 
@@ -264,3 +267,9 @@ Q_MAX      : 5  # max value of 'Q_CON'
 ### Result
 ![tut3_2d_038.png](https://cloud.githubusercontent.com/assets/14232913/16459222/6348a14c-3e22-11e6-9723-fb962b7bdb3d.png)
 ![tut3_2d.gif](https://cloud.githubusercontent.com/assets/14232913/16458688/4459632c-3e20-11e6-873c-89886d1aae0a.gif)
+
+# 3D problems
+## Tutorial 1
+
+### Problem
+To be completed...
