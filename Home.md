@@ -1,4 +1,6 @@
-![ToPy Logo](https://cloud.githubusercontent.com/assets/14232913/16171741/64c6665c-3577-11e6-868c-c86f3520c594.png)
+<div align="center">
+	<img src="./imgsrc/ToPy_logo.png">
+</div>
 ---
 # Introduction
 
