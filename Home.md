@@ -1,5 +1,5 @@
 <div align="center">
-	<img src="./imgsrc/ToPy_logo.png">
+	<img src="https://github.com/williamhunter/topy/tree/master/imgsrc/">
 </div>
 
 ---
