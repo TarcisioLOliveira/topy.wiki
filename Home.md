@@ -1,9 +1,3 @@
-<div align="center">
-	<img src="https://github.com/williamhunter/topy/tree/master/imgsrc/ToPy_logo.png">
-</div>
-
----
-
 # Introduction
 
 What is ToPy?
