@@ -1,7 +1,9 @@
 <div align="center">
 	<img src="./imgsrc/ToPy_logo.png">
 </div>
+
 ---
+
 # Introduction
 
 What is ToPy?
