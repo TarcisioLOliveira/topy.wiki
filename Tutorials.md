@@ -13,23 +13,22 @@ else the below is not going to make a lot of sense.
 4. Create a TPD file, or alternatively a TPD config dictionary
 5. Solve the problem and view the results 
 
-# 2D problems
-## Tutorial 1
+# Tutorial 1
 
-### Problem
+## Problem
 Two loads acting on a 30x30 square area, supported at two locations at the bottom. What is the stiffest structure I can place inside the area to resist the two loads?
 
 ![2d problem def](https://cloud.githubusercontent.com/assets/14232913/16013985/b32be4ca-318f-11e6-9b68-f684d7371a00.png)
 
 Note that the bottom left constraint can 'slide' in the horizontal direction (along the X-axis).
 
-#### Trivial solution
+### Trivial solution
 The stiffest possible structure we can place in our 30x30 domain (region/area) is simply to put material everywhere in the domain, but that's **exactly what we don't want to do**.
 
-### ToPy solution (limited material usage)
+## ToPy solution (limited material usage)
 Assume we don't have material to fill the 30x30 area, let's say we only have 20x20 (400) elements that we need to place in the 900 possible locations in our grid, but where to place them to obtain an optimally stiff structure? A brute force approach is to check each possible **valid** (forming realistic load paths) layout for the domain until the stiffest structure is found, which works out to roughly 0.5(900!/(900-400)!) permutations (I think, but you can probably see that it's going to be a big number). The alternative is to make use of topology optimisation.
 
-### Approach
+## Approach
 We start with a 30x30 grid, with loading (forces at nodes) and constraints (fixtures at nodes) as shown in the figure above (the red arrows are the loads) applied at the relevant node numbers. Note that the node numbering is from top left corner downwards -- **all** 2d ToPy problems must follow this numbering scheme. The mesh was created using ToPy's `create_2d_msh` function, the mesh is viewed in [Gmsh](http://gmsh.info).
 
 ![2d Gmsh msh](https://cloud.githubusercontent.com/assets/14232913/16014614/3f11c84a-3192-11e6-9fd8-c9e1553923d0.png)
@@ -40,7 +39,7 @@ Create the `msh' file by entering the following in a Python or IPython console:
 
 This will create a file named 'tut1.msh' that can be opened and viewed with Gmsh. Looking at the mesh, we can see that the loads are applied at node numbers 1 and 951.
 
-#### Define the TPD file
+### Define the TPD file
 Open a text editor, for example Notepad on Windows, and enter the following lines of text (shown in blocks below).
 
 The first line of a TPD file **must** be
@@ -125,12 +124,12 @@ Here's the complete TPD file (you can copy-and-paste into an empty text file):
 	Q_FAC: 2.5 # extra penalty factor (grey-scale filter)
 	NUM_ITER: 30 # stop after 30 iterations
 
-### Solving
+## Solving
 Once you have the TPD file, copy `optimise.py` (from the ToPy scripts directory) to the same location as the TPD file, and then type the following in a terminal (make sure you're in the correct directory in your terminal).
 
     $ python optimise.py tut1_2d.tpd
 
-#### Terminal output
+### Terminal output
 You should see the following output in your terminal, and a bunch (30 to be exact) of PNGs in the same directory. Notice how the objective function (the thing that you're optimising for) becomes smaller, until about 29 iterations when it doesn't change much any more (CHANGE value is 1.6454e-09 at 29 iterations). At this point you can probably stop, you'll also see that the solid-void fraction (S-V frac.) is almost 1 (0.999). That's why we only specified
 30 iterations (this can be automated, see Tutorial 2 below).
 
@@ -187,7 +186,7 @@ You should see the following output in your terminal, and a bunch (30 to be exac
     30 iterations took 0.112 minutes (0.004 min/iter. or 0.224 sec/iter.)
     Average of all ETA's = 0.500 (average of all a's = 1.000)
 
-### Result
+## Result
 You should end up with this:
 
 ![tut1_2d_030.png](https://cloud.githubusercontent.com/assets/14232913/16058150/4bfd3ada-327d-11e6-94cc-62a2fae03acb.png)
@@ -196,7 +195,7 @@ How the domain changes (GIF animation created with ImageMagick: `convert -delay 
 
 ![tut1_2d.gif](https://cloud.githubusercontent.com/assets/14232913/16086787/05a16328-3321-11e6-8b62-f2a62e81ee76.gif)
 
-## Tutorial 2
+# Tutorial 2
 Solve the same problem as above, but change the following 2 lines (parameters):
 
     PROB_NAME: tut2_2d
@@ -212,11 +211,11 @@ and replace with
 
     CHG_STOP: 0.001 # stop when objective function changes less than this
 
-### Result
+## Result
 
 ![2d_tut2.gif](https://cloud.githubusercontent.com/assets/14232913/16087662/10d36356-3324-11e6-99ba-d800d54b8e01.gif)
 
-## Tutorial 3
+# Tutorial 3
 Solve the same problem as for Tutorial 2 above, but use a finer mesh and a more complicated grey-sclae filter (GSF). Create a 120x120 mesh (4 times finer), create a Gmsh file by issueing the following commands in Python (or IPython):
 
     import topy
@@ -273,12 +272,11 @@ Q_CON      : 5  # increment every 'Q_CON' iters
 Q_MAX      : 5  # max value of 'Q_CON'
 ```
 
-### Result
+## Result
 ![tut3_2d_038.png](https://cloud.githubusercontent.com/assets/14232913/16459222/6348a14c-3e22-11e6-9723-fb962b7bdb3d.png)
 ![tut3_2d.gif](https://cloud.githubusercontent.com/assets/14232913/16458688/4459632c-3e20-11e6-873c-89886d1aae0a.gif)
 
-# 3D problems
-## Tutorial 1
+# Tutorial 4
 
-### Problem
+## Problem
 To be completed...
