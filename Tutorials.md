@@ -1,8 +1,17 @@
-Before you do anything else, please read through the list of ToPy Keywords on the
-[Help](https://github.com/williamhunter/topy/wiki/Help) page, or else the below is going to make very little sense.
+Please read through the list of ToPy Keywords on the
+[Help](https://github.com/williamhunter/topy/wiki/Help) page,
+else the below is not going to make a lot of sense.
 
 # Typical workflow
-To be completed...
+1. Conceptualize the problem (this can be done on a piece of paper)
+   * Define the dimensions of an area (2d) or volume (3d) that represents your design domain
+   * Define the boundary conditions of the domain
+   * Define the loads acting on the domain
+2. Discretise (mesh) the domain using ToPy's built in Gmsh MSH creation functions
+3. Determine the locations of your boundary conditions and loads on the mesh
+   * Use Gmsh to view the mesh, so that you can see the node and element numbers
+4. Create a TPD file, or alternatively a TPD config dictionary
+5. Solve the problem and view the results 
 
 # 2D problems
 ## Tutorial 1
