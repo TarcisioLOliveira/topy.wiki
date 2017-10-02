@@ -33,7 +33,7 @@ ToPy was part of my master's thesis in mechanical engineering at the University 
 ¹<sub>Thanks to Nikos Kaminakis for letting me know.</sub>
 
 # Examples
-See [Examples](https://github.com/williamhunter/ToPy/wiki/Examples) for some examples of the input (problem definition) files and their output after it was solved with ToPy.
+See [Examples](https://github.com/williamhunter/ToPy/wiki/Examples-of-ToPy-results) for some examples of the input (problem definition) files and their output after it was solved with ToPy.
 
 # Downloads
 One of two places, you can either clone, or download via the [releases](https://github.com/williamhunter/topy/releases) page. Official stable releases might lag the Master branch somewhat.
