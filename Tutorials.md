@@ -9,6 +9,7 @@ The Tutorials build on each other, if you jump straight to, for example Tutorial
    * Define the dimensions of an area (2d) or volume (3d) that represents your design domain
    * Define the boundary conditions of the domain
    * Define the loads acting on the domain
+   * Optional: define which elements you want to remove or keep (for example, if you want a void and/or a solid region somewhere in your domain)
 2. Discretise (mesh) the domain using ToPy's built in Gmsh MSH creation functions
 3. Determine the locations of your boundary conditions and loads on the mesh
    * Use Gmsh to view the mesh, so that you can see the node and element numbers since you'll need these for the next step
