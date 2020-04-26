@@ -97,9 +97,9 @@ After 94 iterations, you should end up with a file named _beam_2d_reci_gsf_094.t
 ![MBB Beam solution with GSF](https://cloud.githubusercontent.com/assets/14232913/15866675/f1b5e452-2cdf-11e6-9609-c556a22aa6c7.png)
 
 ## Finer resolution
-Same as above, but much finer resolution:
+Same as above, but at a much finer resolution:
 
 ![Grey-scale filter, fine resolution](https://i.imgur.com/wRHldhy.gif)
 
-# Tutuorial
+# Tutorial
 Here is a short [Tutorial](https://github.com/williamhunter/topy/wiki/Tutorials) on creating 2D problems.
