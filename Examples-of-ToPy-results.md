@@ -35,11 +35,11 @@ P_FAC      : 3            # penalty factor; sort of how aggressive to get rid of
 ```
 
 ### Result (solution)
-After 94 iterations, you should end up with a file named _mbb_beam_2d_reci_094.tpd_, that looks like this:
+After 94 iterations, you should end up with a file named _beam_2d_reci_094.tpd_ that looks like this:
 
 ![beam_2d_reci_094.tpd](https://cloud.githubusercontent.com/assets/14232913/15798914/b514dcfc-2a4a-11e6-99ff-81de39a1232e.png)
 
-If the image is mirrored, and placed next to itself, you end up with the result below, which is the full MBB beam. I did the below in an image manipulation program, so not perfect, but you get the idea.
+If the image is mirrored about a vertical axis, and placed next to itself, you end up with the result below, which is the full MBB beam. I did the below in an image manipulation program, so not perfect, but you get the idea.
 
 ![MBB beam](https://cloud.githubusercontent.com/assets/14232913/15798959/a2670736-2a4c-11e6-9e6c-e74f771c1e6d.png)
 
@@ -50,7 +50,7 @@ If the image is mirrored, and placed next to itself, you end up with the result 
 ## 'Standard' 2D MBB beam with GSF
 
 ### GSF (grey-scale filtering)
-Notice that there's a significant amount of grey material for the above solution, which is undesirable -- we want 'pure' black-white solutions. To get that, we can make use of GSF (grey-scale filtering).
+Notice that there's a significant amount of grey material (grey elements) in the above solution, which is undesirable -- we want 'pure' black-white solutions. To get that, we can make use of GSF (grey-scale filtering).
 
 ### TPD file contents
 ```
@@ -92,7 +92,7 @@ Q_MAX      : 5  # max value of 'Q_CON'
 ```
 
 ### Result (solution)
-After 94 iterations, you should end up with a file named _mbb_beam_2d_reci_gsf_094.tpd_, that looks like this:
+After 94 iterations, you should end up with a file named _beam_2d_reci_gsf_094.tpd_ that looks like this:
 
 ![MBB Beam solution with GSF](https://cloud.githubusercontent.com/assets/14232913/15866675/f1b5e452-2cdf-11e6-9609-c556a22aa6c7.png)
 
