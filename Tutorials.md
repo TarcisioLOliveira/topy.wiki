@@ -2,12 +2,12 @@ Please read through the list of ToPy Keywords on the
 [Help](https://github.com/williamhunter/topy/wiki/Help) page,
 else the below is not going to make a lot of sense.
 
-The Tutorials build on each other, if you jump straight to, for example Tutorial 4, you will miss some steps on how to solve a problem.
+The Tutorials build on each other, if you jump straight to, for example Tutorial 3, you will miss some steps on how to solve a problem.
 
 You will also need to install [Gmsh](http://gmsh.info).
 
 # Typical workflow
-1. Conceptualize the problem (this can be done on a piece of paper)
+1. Conceptualize the problem (this can be done on a piece of graph paper for small problems) and 'preprocess'
    * Define the dimensions of an area (2d) or volume (3d) that represents your design domain
    * Define the boundary conditions of the domain
    * Define the loads acting on the domain
@@ -28,10 +28,10 @@ Two loads acting on a 30x30 square area, supported at two locations at the botto
 Note that the bottom left constraint can 'slide' in the horizontal direction (along the X-axis).
 
 ### Trivial solution
-The stiffest possible structure we can place in our 30x30 domain (region/area) is simply to put material everywhere in the domain, but that's **exactly what we don't want to do**.
+The stiffest possible structure we can place in our 30x30 domain (region/area) is simply to put material everywhere in the domain, but that's **exactly what we don't want to do** because it's not an optimal solution.
 
 ## ToPy solution (limited material usage)
-Assume we don't have material to fill the 30x30 area, let's say we only have 20x20 (400) elements that we need to place in the 900 possible locations in our grid, but where to place them to obtain an optimally stiff structure? A brute force approach is to check each possible **valid** (forming realistic load paths) layout for the domain until the stiffest structure is found, which works out to roughly 0.5(900!/(900-400)!) permutations (I think, but you can probably see that it's going to be a big number). The alternative is to make use of topology optimisation.
+Assume we don't have material to fill the 30x30 area, let's say we only have 20x20 (400) elements that we need to place in the 900 possible locations in our grid (a bit like a sliding tile puzzle with many missing pieces), but where to place them to obtain an optimally stiff structure? A brute force approach is to check each possible **valid** (forming realistic load paths) layout for the domain until the stiffest structure is found, which works out to roughly 0.5(900!/(900-400)!) permutations (I think, not entirely sure, but you can probably see that it's going to be a **big** number). The alternative is to make use of topology optimisation.
 
 ## Approach
 We start with a 30x30 grid, with loading (forces at nodes) and constraints (fixtures at nodes) as shown in the figure above (the red arrows are the loads) applied at the relevant node numbers. Note that the node numbering is from top left corner downwards -- **all** 2d ToPy problems must follow this numbering scheme. The mesh was created using ToPy's `create_2d_msh` function, the mesh is viewed in [Gmsh](http://gmsh.info).
@@ -42,7 +42,7 @@ Create the `msh' file by entering the following in a Python or IPython console:
 
     >> create_2d_msh(30, 30, 'tut1')
 
-This will create a file named 'tut1.msh' that can be opened and viewed with Gmsh. Looking at the mesh, we can see that the loads are applied at node numbers 1 and 951.
+This will create a file named 'tut1.msh' that can be opened and viewed with Gmsh. Looking at the mesh, we can see that the loads should be applied at node numbers 1 and 951.
 
 ### Define the TPD file
 Open a text editor, for example Notepad on Windows, and enter the following lines of text (shown in blocks below).
@@ -59,7 +59,7 @@ and we say what type of problem it is. In this case, it is a minimum **comp**lia
 
     PROB_TYPE: comp # you can add comments after a hash
 
-You need to say how many elements you have in the X and Y direction:
+You need to say how many element spaces you have in the X and Y direction:
 
     NUM_ELEM_X: 30
     NUM_ELEM_Y: 30
@@ -67,9 +67,9 @@ You need to say how many elements you have in the X and Y direction:
 
 Set the fraction of the area you want to use:
 
-    VOL_FRAC: 0.444 # 20*20/30*30
+    VOL_FRAC: 0.444 # 20*20 / 30*30
 
-Specify which nodes are loaded, and their magnitudes and directions. Normally you'd normalise the loads.
+Specify which nodes are loaded, and their magnitudes and directions. Normally you'd just normalise the loads, their absolute values won't make any difference.
 
     LOAD_NODE_X: 1 # load node number 1 ... 
     LOAD_VALU_X: 1 # in the positive X-direction
@@ -96,7 +96,7 @@ Finally, the optimisation parameters:
     Q_FAC: 2.5 # extra penalty factor (grey-scale filter)
     NUM_ITER: 30 # stop after 30 iterations
 
-Here's the complete TPD file (you can copy-and-paste into an empty text file):
+Here's the complete TPD file (you can copy-and-paste into an empty text TPD file):
 
 	[ToPy Problem Definition File v2007]
 
@@ -130,7 +130,7 @@ Here's the complete TPD file (you can copy-and-paste into an empty text file):
 	NUM_ITER: 30 # stop after 30 iterations
 
 ## Solving
-Once you have the TPD file, copy `optimise.py` (from the ToPy scripts directory) to the same location as the TPD file, and then type the following in a terminal (make sure you're in the correct directory in your terminal).
+Once you have the TPD file, copy `optimise.py` (get it from the ToPy scripts directory) to the same location as the TPD file, and then type the following in a terminal (make sure you're in the correct directory in your terminal).
 
     $ python optimise.py tut1_2d.tpd
 
