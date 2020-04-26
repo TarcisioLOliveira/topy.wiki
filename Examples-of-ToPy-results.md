@@ -1,9 +1,11 @@
 # Examples of ToPy results
 
 ## 'Standard' 2D MBB beam
-The MBB beam is really just a horizontal simply supported beam with a point load in the middle, exactly between the two supports, acting in the vertical direction. Because the constraints, geometry (region) and loading is symmetric, this problem is often solved by only analysing half the structure, by 'cutting' it vertically at the point load. As far as I can figure out, the layout of material in a region that results in this geometry was originally proposed by Messerschmitt-Bolkow-Blohm (see for example [Free Patents Online](http://www.freepatentsonline.com/4774117.html)).
+The MBB beam is really just a horizontal simply supported beam with a point load in the middle, exactly between the two supports, acting in the vertical direction. Because the constraints, geometry (region) and loading is symmetric, this problem is often solved by only analysing half the structure, by 'cutting' it vertically at the point load. As far as I can figure out, the layout of material in a region that results in this geometry was originally proposed by Messerschmitt-Bolkow-Blohm, hence MBB beam (see for example [Free Patents Online](http://www.freepatentsonline.com/4774117.html)).
 
 ![MBB Beam Problem](https://cloud.githubusercontent.com/assets/14232913/15866484/1a4761b2-2cdf-11e6-9b2b-5b92800c004a.png)
+
+Once you know what the physical problem looks like, you can define the problem via ToPy's own TPD file format which is an easily readable file format. It is not based on anything familiar like JSON or YAML or whatever. It certainly borrows nothing from XML (which I find near impossible to read in any normal way -- just a little pet peeve of mine). Anyway, I digress...
 
 ### TPD file contents
 ```
