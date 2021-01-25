@@ -1,14 +1,14 @@
 Please read through the list of ToPy Keywords on the
-[Help](https://github.com/williamhunter/topy/wiki/Help) page,
+[Help](https://github.com/TarcLO/topy/wiki/Help) page,
 else the below is not going to make a lot of sense.
 
 The Tutorials build on each other, if you jump straight to, for example Tutorial 3, you will miss some steps on how to solve a problem.
 
-You will also need to install [Gmsh](http://gmsh.info).
+You will also need to install [Gmsh](http://gmsh.info) to follow the tutorials, but you can also define problems without it if you like math and trial and error. Thankfully, ToPy is a pretty quick optimizer.
 
 # Typical workflow
 1. Conceptualize the problem (this can be done on a piece of graph paper for small problems) and 'preprocess'
-   * Define the dimensions of an area (2d) or volume (3d) that represents your design domain
+   * Define the dimensions of an area (2D) or volume (3D) that represents your design domain
    * Define the boundary conditions of the domain
    * Define the loads acting on the domain
    * Optional: define which elements you want to remove or keep (for example, if you want a void and/or a solid region somewhere in your domain)
@@ -18,12 +18,25 @@ You will also need to install [Gmsh](http://gmsh.info).
 4. Create a TPD file, or alternatively a TPD config dictionary
 5. Solve the problem and view the results 
 
+These examples all use traditional SIMP topology optimization, but the new approach has similar formulations, just replace
+    TO_TYPE: trad
+with
+    TO_TYPE: gen
+and add material properties:
+    ELEM_E:      186          # Modulus of elasticity [GPa]
+    ELEM_NU:     0.29         # Poisson's ratio
+    ELEM_TC:     51.9         # Thermal conductivity [W/(m*K)]
+    ELEM_L:      25           # Half-length of element [mm]
+    THICKNESS:   50	          # Plate thickness, for 2D problems [mm]
+
+**Note:** for 'gen' optimization to give the expected results, you _must not_ place loads at neighboring nodes. The algorithm uses the element dimensions to calculate the amount of elements to add, and it expects a beam that is a single element wide and tall. It is not ideal, but it is quickand simple, and works very well for square and cubic meshes.
+
 # Tutorial 1
 
 ## Problem
 Two loads acting on a 30x30 square area, supported at two locations at the bottom. What is the stiffest structure I can place inside the area to resist the two loads?
 
-![2d problem def](https://cloud.githubusercontent.com/assets/14232913/16013985/b32be4ca-318f-11e6-9b68-f684d7371a00.png)
+![2D problem def](https://cloud.githubusercontent.com/assets/14232913/16013985/b32be4ca-318f-11e6-9b68-f684d7371a00.png)
 
 Note that the bottom left constraint can 'slide' in the horizontal direction (along the X-axis).
 
@@ -49,7 +62,7 @@ Open a text editor, for example Notepad on Windows, and enter the following line
 
 The first line of a TPD file **must** be
  
-    [ToPy Problem Definition File v2007]
+    [ToPy Problem Definition File v2020]
 
 or else ToPy will complain and not run. Save the file as _tut1_2d.tpd_ (it can be any name, but you don't use spaces in the name). The rest of the keywords can have any order, whitespace has no effect. Next, we give the problem a name, it doesn't have to be the same as the file name (but again, no spaces, use an underscore instead):
 
@@ -58,6 +71,18 @@ or else ToPy will complain and not run. Save the file as _tut1_2d.tpd_ (it can b
 and we say what type of problem it is. In this case, it is a minimum **comp**liance problem:
 
     PROB_TYPE: comp # you can add comments after a hash
+
+Specify the solution method. For this case, it will be traditional SIMP topology optimization.
+
+    TO_TYPE: trad
+
+If you want, you may also specify material properties. For the 'gen' method, they are necessary.
+
+    ELEM_E:      186          # Modulus of elasticity [GPa]
+    ELEM_NU:     0.29         # Poisson's ratio
+    ELEM_TC:     51.9         # Thermal conductivity [W/(m*K)]
+    ELEM_L:      25           # Half-length of element [mm]
+    THICKNESS:   50	          # Plate thickness, for 2D problems [mm]
 
 You need to say how many element spaces you have in the X and Y direction:
 
@@ -98,11 +123,19 @@ Finally, the optimisation parameters:
 
 Here's the complete TPD file (you can copy-and-paste into an empty text TPD file):
 
-	[ToPy Problem Definition File v2007]
+	[ToPy Problem Definition File v2020]
+
+    TO_TYPE: trad
 
 	PROB_NAME: tut1_2d
 
 	PROB_TYPE: comp # you can add comments after a hash
+
+    ELEM_E:      186  
+    ELEM_NU:     0.29 
+    ELEM_TC:     51.9 
+    ELEM_L:      25   
+    THICKNESS:   50	  
 
 	NUM_ELEM_X: 30
 	NUM_ELEM_Y: 30
@@ -234,7 +267,9 @@ This will create a msh file that you can view with Gmsh, which is handy for find
 Finally, create the below TPD file and solve:
 
 ```
-[ToPy Problem Definition File v2007]
+[ToPy Problem Definition File v2020]
+
+TO_TYPE: trad
 
 PROB_NAME: tut3_2d
 
@@ -281,7 +316,3 @@ Q_MAX      : 5  # max value of 'Q_CON'
 ![tut3_2d_038.png](https://cloud.githubusercontent.com/assets/14232913/16459222/6348a14c-3e22-11e6-9723-fb962b7bdb3d.png)
 ![tut3_2d.gif](https://cloud.githubusercontent.com/assets/14232913/16458688/4459632c-3e20-11e6-873c-89886d1aae0a.gif)
 
-# Tutorial 4
-
-## Problem
-To be completed...

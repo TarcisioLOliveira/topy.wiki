@@ -7,6 +7,12 @@ This page explains what each ToPy keyword stands for as used in a TDP (ToPy Prob
 |:------------|:----------------|
 | PROB\_NAME  | Problem name    |
 | PROB\_TYPE  | Problem type    |
+| TO\_TYPE    | Optimization method |
+|ELEM_E    | Modulus of elasticity [GPa]           |
+|ELEM_NU   | Poisson's ratio                       |
+|ELEM_TC   | Thermal conductivity [W/(m\*K)]       |
+|ELEM_L    | Half-length of element [mm]           |
+|THICKNESS | Plate thickness, for 2D problems [mm] |
 | NUM\_ELEM\_X | Number of elements in the X-direction |
 | NUM\_ELEM\_Y | Number of elements in the Y-direction |
 | NUM\_ELEM\_Z | Number of elements in the Z-direction |
@@ -68,7 +74,7 @@ There is no restriction on the use of whites pace, but TABs will create problems
 
 
 ## Problem types
-  Can be one of the following
+Can be one of the following
 * 'comp' = minimum compliance problem,
 * 'heat' = heat conduction problem or
 * 'mech' = mechanism design (syntehesis) problem.
@@ -81,6 +87,20 @@ Problem name:
 
     PROB_NAME: really_cool_problem # Output files will have this name.
 
+
+Optimization method:
+* 'trad' = traditional SIMP topology optimization
+* 'gen'  = new experimental approach
+
+    TO_TYPE: gen
+
+## Material properties
+
+    ELEM_E:      186          # Modulus of elasticity [GPa]
+    ELEM_NU:     0.29         # Poisson's ratio
+    ELEM_TC:     51.9         # Thermal conductivity [W/(m*K)]
+    ELEM_L:      25           # Half-length of element [mm]
+    THICKNESS:   50	          # Plate thickness, for 2D problems [mm]
 
 ## Problem parameters (keywords)
 

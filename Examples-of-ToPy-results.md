@@ -1,5 +1,17 @@
 # Examples of ToPy results
 
+These examples all use traditional SIMP topology optimization, but the new approach has similar formulations, just replace
+    TO_TYPE: trad
+with
+    TO_TYPE: gen
+and add material properties:
+    ELEM_E:      186          # Modulus of elasticity [GPa]
+    ELEM_NU:     0.29         # Poisson's ratio
+    ELEM_TC:     51.9         # Thermal conductivity [W/(m*K)]
+    ELEM_L:      25           # Half-length of element [mm]
+    THICKNESS:   50	          # Plate thickness, for 2D problems [mm]
+
+
 ## 'Standard' 2D MBB beam
 The MBB beam is really just a horizontal simply supported beam with a point load in the middle, exactly between the two supports, acting in the vertical direction. Because the constraints, geometry (region) and loading is symmetric, this problem is often solved by only analysing half the structure, by 'cutting' it vertically at the point load. As far as I can figure out, the layout of material in a region that results in this geometry was originally proposed by Messerschmitt-Bolkow-Blohm, hence MBB beam (see for example [Free Patents Online](http://www.freepatentsonline.com/4774117.html)).
 
@@ -9,11 +21,12 @@ Once you know what the physical problem looks like, you can define the problem v
 
 ### TPD file contents
 ```
-[ToPy Problem Definition File v2007]
+[ToPy Problem Definition File v2020]
 
 # Author: William Hunter
 # The 'classic' 60x20 2d MBB beam, as per Ole Sigmund's 99 line code.
 
+TO_TYPE    : trad         # optimization method
 PROB_TYPE  : comp         # compliance (stiffness) problem
 PROB_NAME  : beam_2d_reci # output files will have this name
 ETA        : 0.5          # reciprocal approximation
@@ -54,12 +67,13 @@ Notice that there's a significant amount of grey material (grey elements) in the
 
 ### TPD file contents
 ```
-[ToPy Problem Definition File v2007]
+[ToPy Problem Definition File v2020]
 
 # Author: William Hunter
 # The 'classic' 60x20 2d mbb beam, as per Ole Sigmund's 99 line code, but with
 # grey-scale filtering.
 
+TO_TYPE    : trad
 PROB_TYPE  : comp
 PROB_NAME  : beam_2d_reci_gsf
 ETA        : 0.5  # reciprocal approx.
@@ -102,4 +116,4 @@ Same as above, but at a much finer resolution:
 ![Grey-scale filter, fine resolution](https://i.imgur.com/wRHldhy.gif)
 
 # Tutorial
-Here is a short [Tutorial](https://github.com/williamhunter/topy/wiki/Tutorials) on creating 2D problems.
+Here is a short [Tutorial](https://github.com/TarcLO/topy/wiki/Tutorials) on creating 2D problems.
