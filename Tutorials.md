@@ -4,7 +4,7 @@ else the below is not going to make a lot of sense.
 
 The Tutorials build on each other, if you jump straight to, for example Tutorial 3, you will miss some steps on how to solve a problem.
 
-You will also need to install [Gmsh](http://gmsh.info) to follow the tutorials, but you can also define problems without it if you like math and trial and error. Thankfully, ToPy is a pretty quick optimizer.
+You will also need to install [Gmsh](http://gmsh.info) to follow the tutorials, but it is not actually necessary to use ToPy.
 
 # Typical workflow
 1. Conceptualize the problem (this can be done on a piece of graph paper for small problems) and 'preprocess'
