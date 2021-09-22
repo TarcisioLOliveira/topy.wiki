@@ -116,4 +116,4 @@ Same as above, but at a much finer resolution:
 ![Grey-scale filter, fine resolution](https://i.imgur.com/wRHldhy.gif)
 
 # Tutorial
-Here is a short [Tutorial](https://github.com/TarcLO/topy/wiki/Tutorials) on creating 2D problems.
+Here is a short [Tutorial](https://github.com/TarcisioLOliveira/topy/wiki/Tutorials) on creating 2D problems.

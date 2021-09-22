@@ -1,5 +1,5 @@
 Please read through the list of ToPy Keywords on the
-[Help](https://github.com/TarcLO/topy/wiki/Help) page,
+[Help](https://github.com/TarcisioLOliveira/topy/wiki/Help) page,
 else the below is not going to make a lot of sense.
 
 The Tutorials build on each other, if you jump straight to, for example Tutorial 3, you will miss some steps on how to solve a problem.
